@@ -52,7 +52,7 @@ Traditional CRMs and contact apps ask you to fill in forms and categorize notes,
 ## How it is built
 
 - Native iOS client written in Swift and SwiftUI
-- A stateless Python FastAPI service that sends the audio directly to a Google Gemini model (no separate transcription step) and returns structured JSON validated against a strict schema
+- A stateless Python FastAPI service that sends the audio directly to a multimodal LLM (no separate transcription step) and returns structured JSON validated against a strict schema
 - Apple frameworks: SwiftData, CloudKit, EventKit, NaturalLanguage, CoreSpotlight, WidgetKit and StoreKit 2
 - The product page at dex.saaryan.com is a static Next.js site; its source is public at https://github.com/sharmaaaryan4012/Dex-showcase. The iOS app and production backend are private.
 
