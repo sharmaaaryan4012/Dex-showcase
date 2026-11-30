@@ -40,7 +40,7 @@ const softwareSchema = {
     "The external brain for your network with instant semantic search",
     "Intelligent relationship manager with one-tap contact memory verification",
     "AI networking app without manual data entry or database forms",
-    "Pre-meeting relationship briefings surfaced five minutes prior",
+    "Pre-meeting relationship briefings on the Lock Screen 15 minutes prior",
   ],
   description:
     "Dex is an intelligent relationship manager, AI networking app, and personal relationship memory engine for iPhone. Built as the external brain for your network for founders, MBA students, and high-network professionals to capture 30-second voice notes with voice to text memory and zero form fields.",

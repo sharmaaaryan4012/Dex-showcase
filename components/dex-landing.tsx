@@ -400,7 +400,7 @@ export function DexLanding() {
                     02 / PERSONAL RELATIONSHIP MEMORY
                   </p>
                   <h2 className="font-display text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.0] tracking-[-0.035em] font-semibold text-foreground">
-                    The external brain for the five minutes before you walk in.
+                    The external brain for the fifteen minutes before you walk in.
                   </h2>
                   <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
                     Built for founders, MBA candidates, and active networkers who meet dozens of
