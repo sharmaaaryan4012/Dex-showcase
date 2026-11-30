@@ -12,7 +12,7 @@
 
 ## Overview
 
-Meaningful relationships fade when context gets buried in scattered notes and manual database forms. Dex replaces data entry with natural speech: speak casually after a meeting or coffee, verify extracted facts with one tap, and walk into your next conversation with immediate context surfaced five minutes beforehand.
+Meaningful relationships fade when context gets buried in scattered notes and manual database forms. Dex replaces data entry with natural speech: speak casually after a meeting or coffee, verify extracted facts with one tap, and walk into your next conversation with immediate context surfaced on your Lock Screen 15 minutes beforehand.
 
 This repository hosts the standalone Next.js product showcase at [`dex.saaryan.com`](https://dex.saaryan.com), built in monochrome Warm Cream and Obsidian to mirror the native iOS app alongside architectural starter scaffolds for the mobile client and extraction backend.
 
@@ -60,47 +60,51 @@ Real iOS Simulator captures dynamically adapt inside [`components/device-frame.t
 - **Framework**: Next.js 16 (App Router, `output: "export"` static generation) + React 19 + TypeScript 5
 - **Styling & Theme**: Tailwind CSS v4 with a custom Warm Cream (`#F7F6F2`) / Obsidian (`#0A0A0A`) palette synced via `next-themes`
 - **Motion & Interaction**: Framer Motion scroll/reveal primitives, custom magnetic cursor & link physics, and theme-aware iPhone hardware device frames
-- **SEO & Metadata**: Full Open Graph and Twitter Card metadata, Schema.org `SoftwareApplication` (`BusinessApplication`, `iOS`) JSON-LD in [`app/layout.tsx`](app/layout.tsx), plus static [`app/sitemap.ts`](app/sitemap.ts) and [`app/robots.ts`](app/robots.ts)
+- **SEO & Metadata**: Full Open Graph and Twitter Card metadata, Schema.org `SoftwareApplication` (`ProductivityApplication`, `iOS`) JSON-LD in [`app/layout.tsx`](app/layout.tsx), plus static [`app/sitemap.ts`](app/sitemap.ts) and [`app/robots.ts`](app/robots.ts)
 - **Deployment**: Static export configured for Vercel with strict security headers in [`vercel.json`](vercel.json)
 
 ---
 
 ## Architecture
 
-Dex decouples a native SwiftUI iOS client from a Python/FastAPI extraction and semantic indexing pipeline.
+Dex keeps your relationship data on your iPhone. A native SwiftUI client owns all persistence (SwiftData, synced across your devices through your private iCloud via CloudKit), and a stateless FastAPI service only performs extraction: it receives a voice note, returns structured JSON, and keeps nothing. There is no account or login; subscriptions run through StoreKit 2 on your Apple ID.
 
 ```mermaid
 graph TD
-    subgraph iOS["Native iOS App (Swift / SwiftUI / SwiftData)"]
+    subgraph iOS["Native iOS App (Swift 6 / SwiftUI)"]
         UI[Voice Capture Sheet]
+        Queue[Offline Queue]
         HITL[One-Tap Review Sheet]
-        BC[Pre-Meeting Briefing Card]
-        SM[Semantic Search]
+        Store[(SwiftData Store)]
+        Spot[CoreSpotlight Index]
+        Widget[WidgetKit Lock Screen Briefing]
+        Events[EventKit + NLTagger Attendee Matching]
     end
 
-    subgraph Backend["FastAPI Orchestration"]
-        Router[API Router]
-        Audio[Transcription Pipeline]
-        LLM[Gemini Structured Extractor]
+    subgraph Backend["Stateless FastAPI Service (no database)"]
+        Router["POST /capture/audio"]
+        LLM[Gemini Native Audio Extraction<br/>Strict Pydantic JSON Schema]
     end
 
-    subgraph Data["PostgreSQL + pgvector"]
-        Contacts[(Contacts)]
-        Details[(Temporal Memory Buckets)]
-        Vector[(Profile Embeddings)]
-    end
+    iCloud[(Private iCloud / CloudKit)]
 
-    UI -- Audio Payload --> Router
-    Router --> Audio
-    Audio -- Transcript --> LLM
-    LLM -- Extracted Facts --> HITL
-    HITL -- Approved Update --> Contacts
-    HITL --> Details
-    LLM -- Profile Vectors --> Vector
-    SM -- Natural Language Query --> Router
-    Router -- Cosine Similarity --> Vector
-    Vector -- Ranked Matches --> BC
+    UI -- Audio + Known Contact Map --> Queue
+    Queue -- Multipart Upload --> Router
+    Router --> LLM
+    LLM -- Structured Extraction JSON --> HITL
+    HITL -- Approved Update --> Store
+    Store <--> iCloud
+    Store --> Spot
+    Store --> Widget
+    Events -- Matches Upcoming Attendees --> Store
+    Events -- Briefing 15 Minutes Before Meeting --> Widget
 ```
+
+1. **Capture:** the mic sheet records a short `.m4a` voice note off the main thread. If you are offline it waits in a local queue and uploads once you reconnect.
+2. **Extraction:** the FastAPI service sends the audio straight to Gemini (no separate transcription step) along with a map of your known contacts, and enforces a strict Pydantic schema on the response. Temporary audio is deleted when the request finishes.
+3. **Review:** every extracted fact, sorted into the four memory buckets (`Top of Mind`, `Context`, `Sparks`, `Background`), appears on a confirmation sheet and is matched to an existing contact before anything saves.
+4. **Persistence:** approved updates are written to SwiftData on the device, indexed in iOS Spotlight, shared with widgets through an App Group, and synced to your other Apple devices through your private CloudKit container.
+5. **Briefing:** a background service reads upcoming calendar events, finds attendee names on-device with Apple's `NLTagger`, matches them to your contacts, and schedules a Lock Screen briefing 15 minutes before the meeting.
 
 > [!NOTE]
 > Production prompts, active iOS app sources, and backend deployment configuration live in private repositories. `frontend-scaffold/` and `backend-scaffold/` in this repo contain structural reference stubs alongside the live marketing showcase application.
