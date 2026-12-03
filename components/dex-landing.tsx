@@ -22,7 +22,7 @@ const HERO_STEPS = [
     step: "02",
     name: "Review",
     tag: "YOU CONFIRM",
-    desc: "Dex lists the names, companies, details and follow-ups it heard.",
+    desc: "Dex lists the people, details and follow-ups it heard.",
     icon: ListIcon,
     offset: "sm:ml-8 lg:ml-10",
   },
@@ -197,7 +197,7 @@ export function DexLanding() {
               {/* Left Column: Typography, Pitch, Staggered Steps, CTAs */}
               <div className="lg:col-span-7 space-y-5 sm:space-y-6">
                 <div className="space-y-2">
-                  <p className="font-display text-[2.5rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] leading-[0.96] tracking-[-0.04em] font-semibold text-foreground">
+                  <p className="font-display text-[2.5rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] leading-[0.96] tracking-[-0.025em] font-semibold text-foreground">
                     <RevealText>Remember everyone.</RevealText>
                     <span className="block text-muted-foreground mt-1">
                       <RevealText delay={0.14}>Say it once.</RevealText>
@@ -329,7 +329,7 @@ export function DexLanding() {
               <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                 01 / VOICE NOTES
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] leading-[0.98] tracking-[-0.04em] font-semibold text-foreground">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] leading-[0.98] tracking-[-0.025em] font-semibold text-foreground">
                 A voice note, not a form.
               </h2>
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl font-normal">
@@ -392,7 +392,7 @@ export function DexLanding() {
                   <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                     02 / WHAT DEX REMEMBERS
                   </p>
-                  <h2 className="font-display text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.0] tracking-[-0.035em] font-semibold text-foreground">
+                  <h2 className="font-display text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.0] tracking-[-0.022em] font-semibold text-foreground">
                     Everything you know about someone, before you walk in.
                   </h2>
                   <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
@@ -441,7 +441,7 @@ export function DexLanding() {
               <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                 03 / PRIVACY
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.0] tracking-[-0.035em] font-semibold text-foreground">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.0] tracking-[-0.022em] font-semibold text-foreground">
                 Private, and checked by you.
               </h2>
             </div>
@@ -494,7 +494,7 @@ export function DexLanding() {
               <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
                 DEX FOR IPHONE
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.0] tracking-[-0.035em] font-semibold text-foreground">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.0] tracking-[-0.022em] font-semibold text-foreground">
                 Remember the details that matter to people.
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground max-w-xl font-normal">
