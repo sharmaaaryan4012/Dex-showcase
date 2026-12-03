@@ -14,9 +14,9 @@ export function Footer() {
             <span aria-hidden className="text-border-strong">/</span>
             <span>&copy; {new Date().getFullYear()} Dex</span>
             <span aria-hidden className="text-border-strong">/</span>
-            <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-foreground transition-colors">Terms</Link>
-            <a href="https://www.saaryan.com/" className="hover:text-foreground transition-colors">Portfolio</a>
+            <Link href="/privacy" className="tap hover:text-foreground transition-colors">Privacy</Link>
+            <Link href="/terms" className="tap hover:text-foreground transition-colors">Terms</Link>
+            <a href="https://www.saaryan.com/" className="tap hover:text-foreground transition-colors">Portfolio</a>
           </div>
 
           <div className="flex items-center gap-3">
@@ -25,7 +25,7 @@ export function Footer() {
                 href="mailto:sharmaaaryan4012@gmail.com"
                 data-cursor-hover
                 aria-label="Email Aaryan Sharma"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+                className="tap flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
               >
                 <MailIcon size={15} />
               </a>
@@ -37,7 +37,7 @@ export function Footer() {
                 rel="noreferrer"
                 data-cursor-hover
                 aria-label="GitHub"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+                className="tap flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
               >
                 <GithubIcon size={15} />
               </a>
@@ -49,7 +49,7 @@ export function Footer() {
                 rel="noreferrer"
                 data-cursor-hover
                 aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+                className="tap flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
               >
                 <LinkedinIcon size={15} />
               </a>

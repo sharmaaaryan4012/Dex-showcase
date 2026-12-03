@@ -216,7 +216,7 @@ export function DexLanding() {
                 {/* Staggered 3 Steps Presentation (Interactive & Cascading) */}
                 <div className="space-y-2.5 pt-1">
                   <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
-                    Workflow &middot; Click to inspect
+                    Workflow &middot; <span className="when-mouse">Click</span><span className="when-touch">Tap</span> to inspect
                   </p>
 
                   <div className="space-y-2">

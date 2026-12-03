@@ -45,7 +45,7 @@ export default function Navbar() {
               <a
                 href="https://www.saaryan.com/"
                 data-cursor-hover
-                className="font-mono text-sm tracking-widest text-foreground hover:text-muted-foreground transition-colors"
+                className="tap font-mono text-sm tracking-widest text-foreground hover:text-muted-foreground transition-colors"
               >
                 AS<span className="text-muted-foreground">.</span>
               </a>
@@ -56,7 +56,7 @@ export default function Navbar() {
                 href="/"
                 data-cursor-hover
                 aria-label="Dex Home"
-                className="inline-flex items-center hover:opacity-80 transition-opacity"
+                className="tap inline-flex items-center hover:opacity-80 transition-opacity"
               >
                 <Image
                   src="/dex-logo.png"
@@ -79,7 +79,7 @@ export default function Navbar() {
                 data-cursor-hover
                 aria-expanded={isOpen}
                 aria-label={isOpen ? "Close menu" : "Open menu"}
-                className="relative z-[60] flex items-center gap-2 text-foreground hover:text-muted-foreground transition-colors"
+                className="tap relative z-[60] flex items-center gap-2 text-foreground hover:text-muted-foreground transition-colors"
               >
                 <span className="text-xs font-mono tracking-widest hidden sm:inline">
                   {isOpen ? "CLOSE" : "MENU"}

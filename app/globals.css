@@ -94,6 +94,32 @@
 }
 
 @layer utilities {
+  /* Grows the touch area of a small link or button to at least 44px on
+     touch screens without changing how it looks or lays out. */
+  .when-touch {
+    display: none;
+  }
+  @media (pointer: coarse) {
+    .tap {
+      position: relative;
+    }
+    .tap::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+    .when-touch {
+      display: inline;
+    }
+    .when-mouse {
+      display: none;
+    }
+  }
+
   @keyframes grain {
     0% {
       transform: translate(0, 0);
