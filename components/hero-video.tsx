@@ -13,7 +13,7 @@ export const WORKFLOW_SCREENS = [
     tag: "VOICE NOTE",
     lightSrc: "/recording-light.png",
     darkSrc: "/recording-dark.png",
-    alt: "Dex recording a voice note about Priya Shah",
+    alt: "Dex recording a voice note about Jane Doe",
   },
   {
     step: "02",
@@ -29,7 +29,7 @@ export const WORKFLOW_SCREENS = [
     tag: "ONE TAP",
     lightSrc: "/briefing-light.png",
     darkSrc: "/briefing-dark.png",
-    alt: "Dex profile for Priya Shah"
+    alt: "Dex profile for Jane Doe"
   },
 ];
 

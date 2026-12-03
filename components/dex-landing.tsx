@@ -66,7 +66,7 @@ const CAPTURE_STAGES = [
       "Dex matches the note to someone you already know. You confirm each detail before anything is saved.",
     lightSrc: "/hitl-light.png",
     darkSrc: "/hitl-dark.png",
-    alt: "Dex review sheet with two suggested reminders for Priya Shah",
+    alt: "Dex review sheet with two suggested reminders for Jane Doe",
     staggerClass: "lg:mt-28",
   },
 ];
@@ -77,7 +77,7 @@ const MEMORY_BUCKETS = [
     label: "NOW",
     horizon: "What they're focused on",
     detail: "The one thing going on for them right now, from your last conversation.",
-    example: "Expecting a daughter, likely named Mira.",
+    example: "Expecting a daughter, likely named Emma.",
   },
   {
     code: "02",
@@ -91,7 +91,7 @@ const MEMORY_BUCKETS = [
     label: "PEOPLE",
     horizon: "The people in their life",
     detail: "Partners, kids and friends, each with what you know about them.",
-    example: "Spouse: Arjun. Loves blueberries.",
+    example: "Spouse: John. Loves blueberries.",
   },
   {
     code: "04",
@@ -383,7 +383,7 @@ export function DexLanding() {
                   <DeviceFrame
                     lightSrc="/briefing-light.png"
                     darkSrc="/briefing-dark.png"
-                    alt="Dex profile for Priya Shah with Now, Sparks and People sections"
+                    alt="Dex profile for Jane Doe with Now, Sparks and People sections"
                   />
                 </div>
               </div>
