@@ -119,7 +119,7 @@ export function HeroVideo({
       </div>
 
       {/* Screen step indicators */}
-      <div className="mt-4 flex items-center gap-2">
+      <div className="mt-1 flex items-center">
         {WORKFLOW_SCREENS.map((screen, idx) => {
           const isActive = activeStep === idx;
           return (
@@ -132,12 +132,17 @@ export function HeroVideo({
               }}
               data-cursor-hover
               aria-label={`Show ${screen.name} step`}
-              className={`h-1.5 transition-all rounded-full ${
-                isActive
-                  ? "w-6 bg-foreground"
-                  : "w-1.5 bg-foreground/25 hover:bg-foreground/50"
-              }`}
-            />
+              aria-current={isActive ? "step" : undefined}
+              className="group flex h-11 items-center px-1"
+            >
+              <span
+                className={`block h-1.5 transition-all rounded-full ${
+                  isActive
+                    ? "w-6 bg-foreground"
+                    : "w-1.5 bg-foreground/25 group-hover:bg-foreground/50"
+                }`}
+              />
+            </button>
           );
         })}
       </div>
