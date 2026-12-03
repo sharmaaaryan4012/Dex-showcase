@@ -45,9 +45,10 @@ export default function Navbar() {
               <a
                 href="https://www.saaryan.com/"
                 data-cursor-hover
-                className="tap font-mono text-sm tracking-widest text-foreground hover:text-muted-foreground transition-colors"
+                aria-label="saaryan.com, Aaryan Sharma's portfolio"
+                className="tap font-mono text-sm tracking-wide text-foreground hover:text-muted-foreground transition-colors"
               >
-                AS<span className="text-muted-foreground">.</span>
+                saaryan<span className="text-muted-foreground">.com</span>
               </a>
 
               <span className="text-border-strong font-mono text-xs select-none">/</span>
