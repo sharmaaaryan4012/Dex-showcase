@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="2 December 2026"
+      updated="3 December 2026"
       intro="Dex is a personal relationship manager for iPhone, made by Aaryan Sharma. It is in pre-release. This page explains what the app and this website do with your information."
       sections={[
         {
@@ -46,6 +46,10 @@ export default function PrivacyPage() {
                 The server passes this to Google&apos;s Gemini API to pick out names, details and follow-ups,
                 returns the result to your iPhone, and deletes the recording. Dex does not store notes on its
                 server. Google processes the request under its own terms.
+              </p>
+              <p>
+                When Dex moves a profile to a newer format, it sends what it already knows about that person once,
+                in the same way, and keeps the previous version on your iPhone so you can undo the change.
               </p>
               <p>
                 When you search for a topic Dex doesn&apos;t recognize, only the words you typed are sent, never
