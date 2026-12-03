@@ -6,7 +6,7 @@
 
 Dex is a voice-first relationship memory app for iPhone. After a meeting, a coffee or an event, you open Dex and speak casually about the person you just met. Dex extracts the useful facts (name, company, role, personal interests, open commitments, follow-ups), shows them to you for confirmation, and files them under that contact. Before your next meeting with that person, Dex surfaces the context you saved so you walk in remembering what matters.
 
-Category: personal relationship management (PRM), personal CRM, networking app, relationship memory, AI voice notes.
+Category: personal relationship management (PRM), personal CRM, networking app, relationship notes, voice notes.
 
 Platform: iOS (iPhone). Status: pre-release, early access by request on https://dex.saaryan.com/.
 
@@ -24,37 +24,40 @@ Traditional CRMs and contact apps ask you to fill in forms and categorize notes,
 2. Extract: Dex converts the recording into structured facts about the people mentioned.
 3. Review: every extracted fact appears on a confirmation sheet. Dex matches the note to an existing contact first to avoid duplicates, and you can edit, remove or reassign any fact with one tap before anything is saved.
 4. Organize: saved details are grouped by time horizon:
-   - Top of Mind: active priorities such as open intros, fundraising or commitments from the last conversation
-   - Context: recent history and conversation hooks
+   - Top of Mind: what the person is focused on right now
    - Sparks: personal interests and conversation starters
-   - Background: career history, education, mutual connections and city
-5. Recall: Dex watches your upcoming calendar events, finds attendee names on the device, matches them to your contacts, and puts a briefing on your Lock Screen 15 minutes before the meeting. You can also search your network in plain English, by company, topic or a half-remembered detail, inside the app or from iPhone Spotlight.
+   - Timeline: meetings, trips and life events with dates
+   - Background: roles, schools, cities and family
+5. Recall: Dex watches your upcoming calendar events, finds attendee names on the device, matches them to your contacts, and sends a briefing notification a few minutes before the meeting (5 by default, adjustable). Follow-ups from a note become reminders in a Dex list in the Reminders app, timed from how you said them: "next week" defaults to Sunday 9 AM, "before Thursday's pitch" to the night before at 9 PM. You choose these defaults in Settings and can retime each one before saving.
+6. Search: search by name, company or topic on the phone, including groups such as "big tech", "big four", "big law" or "M7". Search works offline. Names also appear in iPhone Spotlight.
 
 ## Features
 
 - Voice to memory capture with no manual data entry
 - Human-in-the-loop review of every extracted fact
 - Automatic matching to existing contacts and duplicate prevention
-- Temporal memory buckets (Top of Mind, Context, Sparks, Background)
+- Profile sections (Top of Mind, Sparks, Timeline, Background)
+- Follow-up reminders with configurable default times
 - Pre-meeting contact briefings from your calendar
-- Natural-language semantic search and iPhone Spotlight search
+- On-device search, including company groups, and iPhone Spotlight search
 - Offline-first: memory stays searchable without a connection; queued recordings process once back online
 - Lock Screen widgets, haptics and one-handed, thumb-zone controls
 - Light (Warm Cream) and dark (Obsidian) appearances that follow the system setting
 
 ## Privacy and data
 
-- Your contacts and notes are stored on your iPhone (SwiftData) and synced to your other Apple devices only through your own private iCloud (CloudKit). Dex runs no central database of user data.
-- No account or login: the app uses StoreKit subscriptions tied to your Apple ID.
-- The extraction service is stateless. It receives a voice note, returns structured facts, and deletes the temporary audio when the request finishes.
+- Your contacts and notes are stored on your iPhone (SwiftData). Sync across your devices through your private iCloud is planned and not live yet. Dex runs no central database of user data.
+- No account or login.
+- The extraction service is stateless. It receives a note, returns structured facts, and deletes the temporary audio when the request finishes. Topic searches send only the words you typed.
+- Privacy Policy: https://dex.saaryan.com/privacy. Terms: https://dex.saaryan.com/terms.
 - Calendar attendee matching runs on the device with Apple's NaturalLanguage framework.
 
 ## How it is built
 
 - Native iOS client written in Swift and SwiftUI
 - A stateless Python FastAPI service that sends the audio directly to a multimodal LLM (no separate transcription step) and returns structured JSON validated against a strict schema
-- Apple frameworks: SwiftData, CloudKit, EventKit, NaturalLanguage, CoreSpotlight, WidgetKit and StoreKit 2
-- The product page at dex.saaryan.com is a static Next.js site; its source is public at https://github.com/sharmaaaryan4012/Dex-showcase. The iOS app and production backend are private.
+- Apple frameworks: SwiftData, EventKit, NaturalLanguage, CoreSpotlight and WidgetKit
+- The product page at dex.saaryan.com is a static Next.js site; its source is public at https://github.com/sharmaaaryan4012/dex-showcase. The iOS app and production backend are private.
 
 ## Links
 

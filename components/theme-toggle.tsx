@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { Moon, Sun } from "lucide-react";
+import { MoonIcon, SunIcon } from "@/components/icons";
 import { useHydrated } from "@/lib/use-hydrated";
 
 export function ThemeToggle({ compact = false }: { compact?: boolean }) {
@@ -22,9 +22,9 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
     >
       <span className="relative flex h-3.5 w-3.5 items-center justify-center">
         {isDark ? (
-          <Sun size={13} className="transition-transform duration-300 group-hover:rotate-45" />
+          <SunIcon size={13} className="transition-transform duration-300 group-hover:rotate-45" />
         ) : (
-          <Moon size={13} className="transition-transform duration-300 group-hover:-rotate-12" />
+          <MoonIcon size={13} className="transition-transform duration-300 group-hover:-rotate-12" />
         )}
       </span>
       {!compact && (

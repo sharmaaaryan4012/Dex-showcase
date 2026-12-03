@@ -4,16 +4,16 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Mail, Github, Linkedin } from "lucide-react";
+import { MenuIcon, CloseIcon, MailIcon, GithubIcon, LinkedinIcon } from "@/components/icons";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { MagneticLink } from "@/components/magnetic-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const navItems = [
   { name: "Overview", path: "#overview" },
-  { name: "Voice Capture", path: "#capture" },
-  { name: "Knowledge Graph", path: "#memory" },
-  { name: "Architecture & Privacy", path: "#security" },
+  { name: "Voice Notes", path: "#capture" },
+  { name: "What Dex Remembers", path: "#memory" },
+  { name: "Privacy", path: "#security" },
 ];
 
 export default function Navbar() {
@@ -83,7 +83,7 @@ export default function Navbar() {
                 <span className="text-xs font-mono tracking-widest hidden sm:inline">
                   {isOpen ? "CLOSE" : "MENU"}
                 </span>
-                {isOpen ? <X size={22} /> : <Menu size={22} />}
+                {isOpen ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
               </button>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function Navbar() {
                     aria-label="Email Aaryan Sharma"
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
                   >
-                    <Mail size={16} />
+                    <MailIcon size={16} />
                   </a>
                 </MagneticLink>
                 <MagneticLink strength={0.5}>
@@ -173,7 +173,7 @@ export default function Navbar() {
                     aria-label="GitHub"
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
                   >
-                    <Github size={16} />
+                    <GithubIcon size={16} />
                   </a>
                 </MagneticLink>
                 <MagneticLink strength={0.5}>
@@ -185,7 +185,7 @@ export default function Navbar() {
                     aria-label="LinkedIn"
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
                   >
-                    <Linkedin size={16} />
+                    <LinkedinIcon size={16} />
                   </a>
                 </MagneticLink>
               </div>

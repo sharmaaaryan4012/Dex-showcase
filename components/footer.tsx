@@ -1,6 +1,7 @@
 "use client";
 
-import { Mail, Github, Linkedin } from "lucide-react";
+import { MailIcon, GithubIcon, LinkedinIcon } from "@/components/icons";
+import Link from "next/link";
 import { MagneticLink } from "@/components/magnetic-link";
 
 export function Footer() {
@@ -11,7 +12,11 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
             <span className="text-foreground font-medium">AARYAN SHARMA</span>
             <span aria-hidden className="text-border-strong">/</span>
-            <span>&copy; {new Date().getFullYear()} Dex. All rights reserved.</span>
+            <span>&copy; {new Date().getFullYear()} Dex</span>
+            <span aria-hidden className="text-border-strong">/</span>
+            <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-foreground transition-colors">Terms</Link>
+            <a href="https://www.saaryan.com/" className="hover:text-foreground transition-colors">Portfolio</a>
           </div>
 
           <div className="flex items-center gap-3">
@@ -22,7 +27,7 @@ export function Footer() {
                 aria-label="Email Aaryan Sharma"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
               >
-                <Mail size={15} />
+                <MailIcon size={15} />
               </a>
             </MagneticLink>
             <MagneticLink strength={0.45}>
@@ -34,7 +39,7 @@ export function Footer() {
                 aria-label="GitHub"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
               >
-                <Github size={15} />
+                <GithubIcon size={15} />
               </a>
             </MagneticLink>
             <MagneticLink strength={0.45}>
@@ -46,7 +51,7 @@ export function Footer() {
                 aria-label="LinkedIn"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
               >
-                <Linkedin size={15} />
+                <LinkedinIcon size={15} />
               </a>
             </MagneticLink>
           </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Lock, Mic, ShieldCheck, Smartphone, Sparkles, Check } from "lucide-react";
+import { ArrowDownIcon, ArrowUpRightIcon, CheckIcon, ListIcon, LockIcon, MicIcon, PhoneIcon, ShieldIcon } from "@/components/icons";
 import { DeviceFrame } from "@/components/device-frame";
 import { HeroVideo } from "@/components/hero-video";
 import { MagneticLink } from "@/components/magnetic-link";
@@ -13,25 +13,25 @@ const HERO_STEPS = [
   {
     step: "01",
     name: "Speak",
-    tag: "30S VOICE NOTE",
-    desc: "Speak naturally outside the coffee shop or boardroom. Zero forms.",
-    icon: Mic,
+    tag: "VOICE NOTE",
+    desc: "Talk about the person right after you meet. No forms.",
+    icon: MicIcon,
     offset: "ml-0",
   },
   {
     step: "02",
-    name: "Process",
-    tag: "ZERO TYPING",
-    desc: "AI extracts names, firms, personal sparks, and commitments.",
-    icon: Sparkles,
+    name: "Review",
+    tag: "YOU CONFIRM",
+    desc: "Dex lists the names, companies, details and follow-ups it heard.",
+    icon: ListIcon,
     offset: "sm:ml-8 lg:ml-10",
   },
   {
     step: "03",
     name: "Save",
-    tag: "ONE-TAP APPROVAL",
-    desc: "One tap confirms the update. Briefing ready before your next meeting.",
-    icon: Check,
+    tag: "ONE TAP",
+    desc: "Save it. Follow-ups go to Reminders at a sensible time.",
+    icon: CheckIcon,
     offset: "sm:ml-16 lg:ml-20",
   },
 ];
@@ -39,35 +39,34 @@ const HERO_STEPS = [
 const CAPTURE_STAGES = [
   {
     step: "01",
-    tag: "VOICE TO MEMORY",
-    title: "Instant voice capture",
-    description:
-      "One tap opens an uncluttered listening sheet built to capture raw thoughts right outside the coffee shop or boardroom.",
+    tag: "VOICE NOTE",
+    title: "Start a note",
+    description: "One tap opens a plain listening sheet.",
     lightSrc: "/idle-light.png",
     darkSrc: "/idle-dark.png",
-    alt: "Dex iOS voice to memory capture sheet",
+    alt: "Dex voice note sheet before recording",
     staggerClass: "lg:mt-0",
   },
   {
     step: "02",
-    tag: "VOICE NOTES · 00:12.4",
-    title: "Speak naturally about anyone",
+    tag: "RECORDING",
+    title: "Talk about anyone",
     description:
-      "Real-time acoustic waveforms track your voice as Dex extracts names, companies, shared interests, and follow-ups in one take.",
+      "Talk the way you would to a friend. Dex picks out names, companies, interests and things you promised to do.",
     lightSrc: "/recording-light.png",
     darkSrc: "/recording-dark.png",
-    alt: "Dex iOS active voice note recording screen with waveform",
+    alt: "Dex voice note recording with a waveform",
     staggerClass: "lg:mt-14",
   },
   {
     step: "03",
-    tag: "ONE-TAP APPROVAL",
-    title: "Approve every detail in seconds",
+    tag: "REVIEW",
+    title: "Check it, then save",
     description:
-      "Intelligent matching links notes to existing relationships automatically so you confirm extracted facts with a single tap before saving.",
+      "Dex matches the note to someone you already know. You confirm each detail before anything is saved.",
     lightSrc: "/hitl-light.png",
     darkSrc: "/hitl-dark.png",
-    alt: "Dex iOS contact verification sheet for Alex Chen",
+    alt: "Dex review sheet confirming details for Alex Chen",
     staggerClass: "lg:mt-28",
   },
 ];
@@ -76,83 +75,78 @@ const MEMORY_BUCKETS = [
   {
     code: "01",
     label: "TOP OF MIND",
-    horizon: "Immediate Priorities",
-    detail:
-      "Active fundraising leads, open intros, and commitments from your last conversation, surfaced right at the top.",
-    example: "On-Device AI: Leading CoreML inference latency optimizations for iOS",
+    horizon: "What they're focused on now",
+    detail: "What is going on for them right now, from your last conversation.",
+    example: "Raising a seed round; first close planned for January",
   },
   {
     code: "02",
-    label: "CONTEXT",
-    horizon: "Pre-Meeting Intelligence",
-    detail:
-      "Upcoming calendar attendees automatically surface relevant history and conversation hooks minutes before you sit down.",
-    example: "Follow up on seed round terms and coffee catch-up in Palo Alto",
+    label: "SPARKS",
+    horizon: "Things to bring up",
+    detail: "Interests and details that restart a conversation when it slows down.",
+    example: "Watches: started a collection with a Tudor Black Bay",
   },
   {
     code: "03",
-    label: "SPARKS",
-    horizon: "Personal Craft & Nuance",
-    detail:
-      "Personal passions, weekend hobbies, and authentic conversation starters that turn transactional networking into real trust.",
-    example: "Espresso: Restoring a vintage La Marzocco Linea Mini at home",
+    label: "TIMELINE",
+    horizon: "What happened when",
+    detail: "Meetings, trips and life events with their dates, newest first.",
+    example: "Coffee in Palo Alto. Talked about her move to Stripe.",
   },
   {
     code: "04",
     label: "BACKGROUND",
-    horizon: "Foundational Identity",
-    detail:
-      "Career trajectory, alma mater, mutuals, and city context organized neatly into a compounding dossier that never decays.",
-    example: "Stanford: B.S. & M.S. in Computer Science (Systems track)",
+    horizon: "Who they are",
+    detail: "Roles, schools, cities and family, gathered over time.",
+    example: "Stanford, B.S. Computer Science. Husband Arjun.",
   },
 ];
 
 const PRODUCT_MARQUEE = [
-  "THE EXTERNAL BRAIN FOR YOUR NETWORK",
-  "PERSONAL RELATIONSHIP MEMORY",
-  "ZERO FORM ENTRY",
-  "VOICE TO MEMORY",
+  "PERSONAL RELATIONSHIP MANAGER",
+  "VOICE NOTES",
+  "FOLLOW-UP REMINDERS",
   "PRE-MEETING BRIEFINGS",
-  "BUILT FOR FOUNDERS & MBAS",
-  "OFFLINE-FIRST RESILIENCE",
-  "PRIVATE BY DESIGN",
+  "SEARCH BY COMPANY OR GROUP",
+  "WORKS OFFLINE",
+  "NO ACCOUNT",
 ];
 
 const SECURITY_PILLARS = [
   {
     index: "01",
-    icon: Lock,
-    eyebrow: "Local Resilience",
-    heading: "Offline-first relationship memory.",
-    body: "Voice notes and contact context save locally the moment you stop speaking, keeping your external brain fast and dependable across flights, subway commutes, or weak signal.",
+    icon: LockIcon,
+    eyebrow: "On your iPhone",
+    heading: "Your notes stay on your phone.",
+    body: "Contacts and notes are stored on your iPhone. To read a note, Dex sends the recording or text to its server, which returns the details and keeps nothing.",
     points: [
-      "Local memory index remains searchable without an internet connection",
-      "Queued voice captures process automatically once back online",
-      "Instant native retrieval as your network scales into thousands",
+      "Search works offline, including groups like \"big tech\" or \"big law\"",
+      "Notes recorded offline wait and process once you're back online",
+      "No account or login",
     ],
   },
   {
     index: "02",
-    icon: ShieldCheck,
-    eyebrow: "Human Verification",
-    heading: "You approve every relationship detail.",
-    body: "An external brain should assist, never guess quietly. Every extracted name, firm, and personal detail passes through a clean confirmation sheet before it lands.",
+    icon: ShieldIcon,
+    eyebrow: "You decide",
+    heading: "You approve every detail.",
+    body: "Dex shows you what it heard before anything is saved.",
     points: [
-      "Automatic duplicate prevention matches notes to existing contacts first",
-      "Edit, remove, or reroute any extracted fact with a single tap",
-      "Transparent match confidence before any memory record updates",
+      "Notes are matched to people you already have",
+      "Edit or remove any detail before saving",
+      "Choose which follow-ups go to Reminders, and when",
     ],
   },
   {
     index: "03",
-    icon: Smartphone,
-    eyebrow: "Native iPhone Craft",
+    icon: PhoneIcon,
+    eyebrow: "Made for iPhone",
     heading: "Built natively for iPhone.",
-    body: "Monochrome surfaces in Warm Cream and deep Obsidian mirror system preferences automatically, paired with tactile haptics, lock-screen widgets, and Spotlight search.",
+    body: "Light and dark appearances, haptics, a Lock Screen widget and Spotlight search.",
     points: [
-      "Tactile haptics and thumb-zone controls designed for one-handed use",
-      "Search across your entire network directly from iPhone Spotlight",
-      "Seamless Light and Dark appearances tuned for effortless legibility",
+      "Comfortable to use with one hand",
+      "Find people from iPhone Spotlight",
+      "Follow-ups appear in your Reminders app",
     ],
   },
 ];
@@ -164,7 +158,7 @@ export function DexLanding() {
     <PageTransition>
       <main className="bg-background text-foreground selection:bg-foreground selection:text-background">
         <h1 className="sr-only">
-          Dex: The External Brain for Your Network and Personal Relationship Memory for iPhone
+          Dex: a personal relationship manager for iPhone
         </h1>
 
         {/* --- SECTION 1: HERO MOTION (Sits Flush on Desktop & Mobile) --- */}
@@ -194,7 +188,7 @@ export function DexLanding() {
 
               <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
                 <span className="h-1.5 w-1.5 rounded-full bg-foreground" />
-                <span>The External Brain for Your Network</span>
+                <span>Personal relationship manager</span>
               </div>
             </div>
 
@@ -212,9 +206,9 @@ export function DexLanding() {
                 </div>
 
                 <p className="max-w-xl text-sm sm:text-base lg:text-lg text-muted-foreground leading-relaxed tracking-[-0.01em] font-normal">
-                  Dex is the external brain for your network. Turn thirty seconds of casual
-                  speech after coffee or meetings into structured relationship memory: indexing
-                  every connection, promise, and personal spark without a single form field.
+                  Talk for thirty seconds after you meet someone. Dex keeps who they are, what you
+                  talked about and what you promised, and shows it to you before you see them
+                  again.
                 </p>
 
                 {/* Staggered 3 Steps Presentation (Interactive & Cascading) */}
@@ -288,7 +282,7 @@ export function DexLanding() {
                       data-cursor-hover
                       className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-semibold text-background transition-opacity hover:opacity-90"
                     >
-                      Explore the Workflow <ArrowDown size={14} />
+                      See how it works <ArrowDownIcon size={14} />
                     </a>
                   </MagneticLink>
 
@@ -297,7 +291,7 @@ export function DexLanding() {
                     data-cursor-hover
                     className="inline-flex items-center gap-1.5 px-3 py-3 text-xs sm:text-sm font-mono uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    Relationship Memory &rarr;
+                    What Dex remembers &rarr;
                   </a>
                 </div>
               </div>
@@ -333,15 +327,14 @@ export function DexLanding() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-12 sm:mb-16 md:mb-24 space-y-4">
               <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
-                01 / VOICE TO MEMORY
+                01 / VOICE NOTES
               </p>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] leading-[0.98] tracking-[-0.04em] font-semibold text-foreground">
-                Voice notes after coffee. Not a database form.
+                A voice note, not a form.
               </h2>
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl font-normal">
-                Speak naturally the moment a conversation ends. Dex turns raw speech into lasting
-                relationship context, extracts what matters, and waits for a single tap of
-                confirmation.
+                Record a note the moment a conversation ends. Dex sorts what you said into the
+                person&apos;s profile and waits for you to confirm it.
               </p>
             </div>
 
@@ -397,15 +390,15 @@ export function DexLanding() {
               <div className="lg:col-span-7 space-y-8 sm:space-y-10">
                 <div className="space-y-4">
                   <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
-                    02 / PERSONAL RELATIONSHIP MEMORY
+                    02 / WHAT DEX REMEMBERS
                   </p>
                   <h2 className="font-display text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.0] tracking-[-0.035em] font-semibold text-foreground">
-                    The external brain for the fifteen minutes before you walk in.
+                    Everything you know about someone, before you walk in.
                   </h2>
                   <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
-                    Built for founders, MBA candidates, and active networkers who meet dozens of
-                    people a week. Dex organizes context by time horizon so immediate follow-ups
-                    sit right above timeless background.
+                    Dex sorts what you&apos;ve learned by time, so what matters now sits above long-term
+                    background. Before a calendar event with someone in Dex, you get a notification
+                    with the highlights.
                   </p>
                 </div>
 
@@ -429,7 +422,7 @@ export function DexLanding() {
                         <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed font-normal">
                           {bucket.detail}
                         </p>
-                        <p className="font-mono text-[10px] text-muted-foreground border-l-2 border-foreground/30 pl-2.5">
+                        <p className="font-mono text-[10px] text-muted-foreground">
                           {bucket.example}
                         </p>
                       </div>
@@ -446,10 +439,10 @@ export function DexLanding() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-12 sm:mb-16 space-y-3">
               <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
-                03 / ARCHITECTURE &amp; PRIVACY
+                03 / PRIVACY
               </p>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.0] tracking-[-0.035em] font-semibold text-foreground">
-                Private relationship memory, verified by you.
+                Private, and checked by you.
               </h2>
             </div>
 
@@ -499,14 +492,13 @@ export function DexLanding() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 md:py-28 flex flex-col md:flex-row items-start md:items-end justify-between gap-8 sm:gap-10">
             <div className="max-w-2xl space-y-4">
               <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-                DEX FOR IPHONE &middot; THE EXTERNAL BRAIN FOR YOUR NETWORK
+                DEX FOR IPHONE
               </p>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.0] tracking-[-0.035em] font-semibold text-foreground">
-                The external brain that never loses the thread.
+                Remember the details that matter to people.
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground max-w-xl font-normal">
-                Built for founders, MBA candidates, and super-connectors who turn every casual
-                conversation into compounding trust.
+                Dex is in development. If you&apos;d like to try it, send me an email.
               </p>
             </div>
 
@@ -517,7 +509,7 @@ export function DexLanding() {
                   data-cursor-hover
                   className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-xs sm:text-sm font-semibold text-background transition-opacity hover:opacity-90"
                 >
-                  Request Early Access <ArrowUpRight size={15} />
+                  Request early access <ArrowUpRightIcon size={15} />
                 </a>
               </MagneticLink>
 
