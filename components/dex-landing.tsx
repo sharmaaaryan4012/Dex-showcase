@@ -66,7 +66,7 @@ const CAPTURE_STAGES = [
       "Dex matches the note to someone you already know. You confirm each detail before anything is saved.",
     lightSrc: "/hitl-light.png",
     darkSrc: "/hitl-dark.png",
-    alt: "Dex review sheet confirming details for Alex Chen",
+    alt: "Dex review sheet with two suggested reminders for Priya Shah",
     staggerClass: "lg:mt-28",
   },
 ];
@@ -74,33 +74,35 @@ const CAPTURE_STAGES = [
 const MEMORY_BUCKETS = [
   {
     code: "01",
-    label: "TOP OF MIND",
-    horizon: "What they're focused on now",
-    detail: "What is going on for them right now, from your last conversation.",
-    example: "Raising a seed round; first close planned for January",
+    label: "NOW",
+    horizon: "What they're focused on",
+    detail: "The one thing going on for them right now, from your last conversation.",
+    example: "Expecting a daughter, likely named Mira.",
   },
   {
     code: "02",
     label: "SPARKS",
     horizon: "Things to bring up",
     detail: "Interests and details that restart a conversation when it slows down.",
-    example: "Watches: started a collection with a Tudor Black Bay",
+    example: "Watches: started a collection with a Tudor Black Bay.",
   },
   {
     code: "03",
-    label: "TIMELINE",
-    horizon: "What happened when",
-    detail: "Meetings, trips and life events with their dates, newest first.",
-    example: "Coffee in Palo Alto. Talked about her move to Stripe.",
+    label: "PEOPLE",
+    horizon: "The people in their life",
+    detail: "Partners, kids and friends, each with what you know about them.",
+    example: "Spouse: Arjun. Loves blueberries.",
   },
   {
     code: "04",
-    label: "BACKGROUND",
-    horizon: "Who they are",
-    detail: "Roles, schools, cities and family, gathered over time.",
-    example: "Stanford, B.S. Computer Science. Husband Arjun.",
+    label: "GOOD TO KNOW",
+    horizon: "How to work with them",
+    detail: "Preferences, things to avoid, and how they like to be reached.",
+    example: "Prefers texts over email.",
   },
-];
+]
+
+const SEARCH_GROUPS = ["Big tech", "Big four", "Big law", "MBB", "VC", "M7", "Ivy League", "AI labs"];
 
 const PRODUCT_MARQUEE = [
   "PERSONAL RELATIONSHIP MANAGER",
@@ -381,7 +383,7 @@ export function DexLanding() {
                   <DeviceFrame
                     lightSrc="/briefing-light.png"
                     darkSrc="/briefing-dark.png"
-                    alt="Dex iOS Alex Chen contact briefing card"
+                    alt="Dex profile for Priya Shah with Now, Sparks and People sections"
                   />
                 </div>
               </div>
@@ -396,9 +398,9 @@ export function DexLanding() {
                     Everything you know about someone, before you walk in.
                   </h2>
                   <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
-                    Dex sorts what you&apos;ve learned by time, so what matters now sits above long-term
-                    background. Before a calendar event with someone in Dex, you get a notification
-                    with the highlights.
+                    Every person gets the same sections, filled the same way, in short sentences or
+                    full ones, as you prefer. Before a calendar event with someone in Dex, you get a
+                    notification with the highlights.
                   </p>
                 </div>
 
@@ -434,12 +436,48 @@ export function DexLanding() {
           </div>
         </section>
 
+        {/* --- SECTION: SEARCH BY GROUP --- */}
+        <section id="search" className="scroll-mt-16 py-16 sm:py-24 md:py-32">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+              <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
+                <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+                  03 / SEARCH
+                </p>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.0] tracking-[-0.022em] font-semibold text-foreground">
+                  Ask who you know, years later.
+                </h2>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
+                  Search understands groups of companies and schools, so one word finds everyone at
+                  them. It runs on your iPhone, works offline, and never sends your contacts anywhere.
+                </p>
+                <ul className="flex flex-wrap gap-2 pt-1" aria-label="Example group searches">
+                  {SEARCH_GROUPS.map((g) => (
+                    <li key={g} className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs sm:text-sm text-foreground">
+                      {g}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                <div className="w-full max-w-[240px] sm:max-w-[280px] lg:max-w-[300px]">
+                  <DeviceFrame
+                    lightSrc="/search-light.png"
+                    darkSrc="/search-dark.png"
+                    alt="Dex search for VC showing two partners at venture firms"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* --- SECTION 4: ARCHITECTURE & SECURITY (Phone-Friendly) --- */}
         <section id="security" className="scroll-mt-16 py-16 sm:py-24 md:py-32">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-12 sm:mb-16 space-y-3">
               <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
-                03 / PRIVACY
+                04 / PRIVACY
               </p>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.0] tracking-[-0.022em] font-semibold text-foreground">
                 Private, and checked by you.

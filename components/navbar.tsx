@@ -13,6 +13,7 @@ const navItems = [
   { name: "Overview", path: "#overview" },
   { name: "Voice Notes", path: "#capture" },
   { name: "What Dex Remembers", path: "#memory" },
+  { name: "Search", path: "#search" },
   { name: "Privacy", path: "#security" },
 ];
 

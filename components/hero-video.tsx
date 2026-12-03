@@ -10,26 +10,26 @@ export const WORKFLOW_SCREENS = [
   {
     step: "01",
     name: "Speak",
-    tag: "30S VOICE NOTE",
+    tag: "VOICE NOTE",
     lightSrc: "/recording-light.png",
     darkSrc: "/recording-dark.png",
-    alt: "Dex iOS active voice recording screen with real-time waveform",
+    alt: "Dex recording a voice note about Priya Shah",
   },
   {
     step: "02",
-    name: "Process",
-    tag: "ZERO TYPING",
+    name: "Review",
+    tag: "YOU CONFIRM",
     lightSrc: "/hitl-light.png",
     darkSrc: "/hitl-dark.png",
-    alt: "Dex iOS review notes sheet with extracted facts and one-tap save",
+    alt: "Dex review sheet with suggested reminders and extracted details",
   },
   {
     step: "03",
     name: "Save",
-    tag: "ONE-TAP APPROVAL",
+    tag: "ONE TAP",
     lightSrc: "/briefing-light.png",
     darkSrc: "/briefing-dark.png",
-    alt: "Dex iOS contact relationship memory briefing card",
+    alt: "Dex profile for Priya Shah"
   },
 ];
 
